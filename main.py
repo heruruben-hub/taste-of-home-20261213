@@ -20,6 +20,10 @@ LINE = (
 
 
 def main() -> None:
+    # Guard the competition's 1-200 character gate before writing:
+    # if a future tweak ever pushes the line out of range, fail loudly
+    # here instead of silently submitting an invalid entry.
+    assert 1 <= len(LINE) <= 200, f"line is {len(LINE)} characters, outside 1-200"
     output_dir = "/output"
     try:
         os.makedirs(output_dir, exist_ok=True)
